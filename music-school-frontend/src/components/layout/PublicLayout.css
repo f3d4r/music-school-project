@@ -1,0 +1,225 @@
+﻿/* === Public Header === */
+.public-header {
+  background: var(--primary);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.public-header .header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.public-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-header nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-header nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.public-header nav a:hover {
+  background: var(--primary-light);
+}
+
+.public-header nav a.active {
+  background: var(--primary-light);
+  color: var(--accent);
+}
+
+.public-header .login-btn {
+  background: var(--accent);
+  color: var(--primary) !important;
+  font-weight: 600;
+}
+
+.public-header .login-btn:hover {
+  background: var(--accent-light) !important;
+}
+
+/* === Page Content === */
+.public-content {
+  min-height: calc(100vh - 64px - 200px);
+  padding: 40px 0;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+}
+
+/* === Public Footer === */
+.public-footer {
+  background: var(--primary);
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 65px;
+}
+
+/* Сетка из 3 колонок, центрированная */
+.public-footer .footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 22px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  justify-items: center;
+  align-items: start;
+  text-align: center;
+}
+
+/* ── Колонка */
+.footer-col {
+  width: 100%;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.footer-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  object-fit: contain;
+}
+
+.footer-brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.footer-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Заголовок колонки */
+.footer-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12px;
+}
+
+/* ── Навигация */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-links li a {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links li a:hover {
+  color: #fff;
+}
+
+/* ── Инфо с иконками */
+.footer-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-info li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.4;
+}
+
+.footer-info li svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Нижняя полоса */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.footer-bottom-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ── Responsive */
+@media (max-width: 768px) {
+  .public-footer .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .public-footer .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .public-header nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}

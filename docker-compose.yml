@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: music-school-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: music_school
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - music-school-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Spring Boot приложение
+  app:
+    build:
+      context: ./music-school
+      dockerfile: Dockerfile
+    container_name: music-school-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/music_school
+      DB_USERNAME: postgres
+      DB_PASSWORD: 1234
+      
+      JWT_SECRET: production-secret-key-change-me-at-least-32-characters-long
+      JWT_EXPIRATION_MS: 86400000
+      
+      # Настройки администратора по умолчанию
+      ADMIN_EMAIL: admin@musicschool.com
+      ADMIN_PASSWORD: admin123
+      ADMIN_FIRST_NAME: Admin
+      ADMIN_LAST_NAME: System
+    volumes:
+      - app_uploads:/app/uploads
+    networks:
+      - music-school-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # React + Vite frontend
+  frontend:
+    build:
+      context: ./music-school-frontend
+      dockerfile: Dockerfile
+    container_name: music-school-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    networks:
+      - music-school-network
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:
+    driver: local
+  app_uploads:
+    driver: local
+
+networks:
+  music-school-network:
+    driver: bridge

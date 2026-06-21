@@ -1,0 +1,305 @@
+﻿.home {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-light {
+  border-color: white;
+  color: white;
+}
+
+.btn-light:hover {
+  background: white;
+  color: var(--primary);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-logo {
+  flex-shrink: 0;
+}
+
+.hero-logo .logo-img {
+  width: 320px;
+  height: auto;
+}
+
+.hero-text {
+  text-align: center;
+}
+
+/* ── Features ─────────────────────────────────────────── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+/* SVG-иконка в круглом фоне */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.feature-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+}
+
+/* ── About ────────────────────────────────────────────── */
+.about {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+.about h2 {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.about p {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── Schedule ─────────────────────────────────────────── */
+/* ── Schedule + Map row ────────────────────────────────── */
+.schedule-map-row {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.schedule-map-row .schedule-section {
+  flex: 1;
+}
+
+.schedule-map-row .map-section {
+  flex: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.schedule-map-row .map-container {
+  flex: 1;
+  min-height: 0;
+}
+
+.schedule-map-row .map-container iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+}
+
+.schedule-section {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+
+.schedule-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.schedule-header h2 {
+  font-size: 20px;
+  color: var(--primary);
+  margin: 0;
+}
+
+.schedule-clock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.schedule-clock-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  gap: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  transition: background 0.15s;
+}
+
+.schedule-row:last-child {
+  border-bottom: none;
+}
+
+.schedule-row:not(.schedule-row--closed):hover {
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.schedule-day {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 120px;
+}
+
+.schedule-divider {
+  flex: 1;
+  height: 1px;
+  border-top: 2px dashed color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.schedule-hours {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.schedule-row--closed .schedule-day {
+  color: var(--text-muted);
+}
+
+.schedule-row--closed .schedule-hours {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Map ──────────────────────────────────────────────── */
+.map-section {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+.map-section h2 {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.map-section p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.map-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .schedule-map-row {
+    flex-direction: column;
+  }
+  .schedule-map-row .map-container iframe {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .hero-inner {
+    flex-direction: column;
+  }
+  .hero-logo .logo-img {
+    width: 200px;
+  }
+  .schedule-day {
+    min-width: 110px;
+  }
+}

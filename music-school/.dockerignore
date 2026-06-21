@@ -1,0 +1,38 @@
+# Исключаем из Docker-образа
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Документация
+docs/
+*.md
+!README.md
+
+# Логи
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (будут в volume)
+uploads/
+
+# Временные файлы
+*.tmp
+*.bak
+*.swp
+*~
